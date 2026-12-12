@@ -18,6 +18,21 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 </script>
 <!-- TikTok Pixel Code End -->
 
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '897956826735913');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+
 <!-- Later: paste your Google Tag Manager head code here -->
 
 <style>
@@ -30,10 +45,13 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 </style>
 </head>
 <body>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=897956826735913&ev=PageView&noscript=1"
+  /></noscript>
   <!-- Later: paste your Google Tag Manager body (noscript) code here -->
 
   <h1>Ads Tracking Practice Page</h1>
-  <p>A test page for practising pixel setup. Each button sends a test event to TikTok.</p>
+  <p>A test page for practising pixel setup. Each button sends a test event to TikTok and Meta.</p>
 
   <div class="card">
     <strong>Japan eSIM · 5GB · 7 days</strong>
@@ -48,6 +66,14 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   function sendEvent(name) {
     ttq.track(name, {
       contents: [{ content_id: 'JP-5GB-7D', content_name: 'Japan eSIM 5GB 7 days', quantity: 1, price: 4.50 }],
+      value: 4.50,
+      currency: 'USD'
+    });
+    var metaName = { ViewContent: 'ViewContent', InitiateCheckout: 'InitiateCheckout', CompletePayment: 'Purchase' }[name];
+    fbq('track', metaName, {
+      content_ids: ['JP-5GB-7D'],
+      content_name: 'Japan eSIM 5GB 7 days',
+      content_type: 'product',
       value: 4.50,
       currency: 'USD'
     });
